@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STRIDE — Buy &amp; Sell Verified Sneakers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="STRIDE Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <path d="M4 19.5L9.5 6.5H15L11.5 14.5H24L21 21.5H4V19.5Z" fill="currentColor"/>
+            <circle cx="21.5" cy="9.5" r="3" fill="var(--accent)"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">STRIDE</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#shop" class="nav-link">Shop</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#sell-banner" class="nav-link">Sell</a>
+        <a href="#my-listings" class="nav-link">
+          My Listings
+          <span class="nav-badge" id="my-listings-count" hidden>0</span>
+        </a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-pill currency-toggle" id="currency-toggle" type="button" title="Switch currency">
+          <span id="currency-label">₹ INR</span>
+        </button>
+        <button class="icon-btn" id="open-search-btn" type="button" aria-label="Search sneakers (Ctrl+K)" title="Search (Ctrl+K)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20L16.2 16.2"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="open-wishlist-btn" type="button" aria-label="Open wishlist" title="Saved pairs">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1L12 21.1l7.7-7.7 1.1-1a5.5 5.5 0 0 0 0-7.8z"/>
+          </svg>
+          <span class="count-dot" id="wishlist-count" hidden>0</span>
+        </button>
+        <button class="icon-btn" id="open-cart-btn" type="button" aria-label="Open shopping bag" title="Shopping bag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 7h12l1 13H5L6 7z"/>
+            <path d="M9 7a3 3 0 0 1 6 0"/>
+          </svg>
+          <span class="count-dot accent" id="cart-count" hidden>0</span>
+        </button>
+        <button class="btn btn-primary btn-sm magnetic" id="nav-sell-btn" type="button">
+          <span class="btn-plus">+</span> Sell Shoes
+        </button>
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="#shop" class="mobile-nav-link">Shop Collection</a>
+      <a href="#how-it-works" class="mobile-nav-link">How It Works</a>
+      <a href="#sell-banner" class="mobile-nav-link">Payout Calculator</a>
+      <a href="#my-listings" class="mobile-nav-link">My Listings</a>
+      <button class="btn btn-primary w-full" id="mobile-sell-btn" type="button">+ List a Pair to Sell</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow reveal" style="--delay: 0ms">
+            <span class="pulse-dot"></span>
+            Verified Sneaker Exchange &bull; Live Market
+          </div>
+          <h1 class="hero-title reveal" style="--delay: 90ms">
+            Buy Rare.<br />
+            <span class="accent-text">Sell Fast.</span>
+          </h1>
+          <p class="hero-subtitle reveal" style="--delay: 180ms">
+            Discover authenticated grails, everyday runners, and vintage heat—or list your own pairs in under 60 seconds and keep <strong>95%</strong> of every sale.
+          </p>
+
+          <div class="hero-ctas reveal" style="--delay: 260ms">
+            <a href="#shop" class="btn btn-dark btn-lg magnetic">
+              Explore Drops
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                <path d="M4 10h12M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <button class="btn btn-outline btn-lg magnetic" id="hero-sell-btn" type="button">
+              Sell Your Pair
+            </button>
+          </div>
+
+          <div class="hero-trust reveal" style="--delay: 340ms">
+            <div class="trust-item">
+              <span class="trust-value">4.9/5</span>
+              <span class="trust-label">Buyer Rating</span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-item">
+              <span class="trust-value">100%</span>
+              <span class="trust-label">Legit Checked</span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-item">
+              <span class="trust-value">48 hrs</span>
+              <span class="trust-label">Express Ship</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stage reveal" style="--delay: 140ms" id="hero-stage">
+          <div class="stage-ring stage-ring-1" aria-hidden="true"></div>
+          <div class="stage-ring stage-ring-2" aria-hidden="true"></div>
+          <div class="hero-card" id="hero-parallax-card">
+            <div class="hero-card-top">
+              <span class="chip chip-dark">FEATURED DROP</span>
+              <span class="hero-sku mono">ST-01 &bull; DS</span>
+            </div>
+            <div class="hero-img-wrap">
+              <img
+                src="assets/shoe-aero-red.jpg"
+                alt="Apex Retro High Vermilion sneaker floating in studio"
+                class="hero-shoe-img"
+                id="hero-shoe-img"
+              />
+            </div>
+            <div class="hero-card-bottom">
+              <div>
+                <p class="hero-card-brand">VORTEX</p>
+                <p class="hero-card-name">Apex Retro High &ldquo;Vermilion&rdquo;</p>
+              </div>
+              <button class="hero-quick-btn" id="hero-inspect-btn" type="button" data-id="shoe-1">
+                <span class="mono" id="hero-price-label">₹12,499</span>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                  <path d="M5 15L15 5M7 5h8v8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="float-pill float-pill-top" data-depth="24">
+            <span class="check-circle">✓</span>
+            <span>Authenticated by experts</span>
+          </div>
+          <div class="float-pill float-pill-bottom" data-depth="32">
+            <span class="live-dot"></span>
+            <span>14 buyers viewing now</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Infinite Marquee Strip -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>AUTHENTICITY GUARANTEED</span><i class="dot"></i>
+        <span>INSTANT 95% SELLER PAYOUT</span><i class="dot"></i>
+        <span>USE CODE <strong>RAHUL10</strong> FOR 10% OFF</span><i class="dot"></i>
+        <span>FREE INSURED SHIPPING OVER ₹6,999</span><i class="dot"></i>
+        <span>VERIFIED COMMUNITY SELLERS</span><i class="dot"></i>
+        <span>AUTHENTICITY GUARANTEED</span><i class="dot"></i>
+        <span>INSTANT 95% SELLER PAYOUT</span><i class="dot"></i>
+        <span>USE CODE <strong>RAHUL10</strong> FOR 10% OFF</span><i class="dot"></i>
+        <span>FREE INSURED SHIPPING OVER ₹6,999</span><i class="dot"></i>
+        <span>VERIFIED COMMUNITY SELLERS</span><i class="dot"></i>
+      </div>
+    </div>
+
+    <!-- Live Stats Strip -->
+    <section class="stats-strip">
+      <div class="container stats-grid">
+        <div class="stat-box reveal">
+          <div class="stat-number mono" data-count="12480" data-suffix="+">0</div>
+          <div class="stat-label">Verified Pairs Traded</div>
+        </div>
+        <div class="stat-box reveal" style="--delay: 80ms">
+          <div class="stat-number mono" id="stat-live-listings" data-count="6">0</div>
+          <div class="stat-label">Live Listings Now</div>
+        </div>
+        <div class="stat-box reveal" style="--delay: 160ms">
+          <div class="stat-number mono" data-count="95" data-suffix="%">0</div>
+          <div class="stat-label">Seller Keep Rate</div>
+        </div>
+        <div class="stat-box reveal" style="--delay: 240ms">
+          <div class="stat-number mono" data-count="24" data-suffix="h">0</div>
+          <div class="stat-label">Avg Payout Speed</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marketplace Section -->
+    <section class="marketplace" id="shop">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="section-kicker">Curated Exchange</p>
+            <h2 class="section-title">Fresh Drops &amp; Vault Finds</h2>
+          </div>
+          <div class="header-meta">
+            <span class="results-pill mono" id="results-count">6 pairs</span>
+            <button class="btn btn-dark btn-sm" id="inline-sell-btn" type="button">+ List a Pair</button>
+          </div>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="market-toolbar reveal" style="--delay: 70ms">
+          <div class="category-tabs" id="category-tabs" role="tablist" aria-label="Filter by category">
+            <div class="tab-indicator" id="tab-indicator" aria-hidden="true"></div>
+            <button class="tab-btn active" data-category="All" role="tab" aria-selected="true">All</button>
+            <button class="tab-btn" data-category="Basketball" role="tab" aria-selected="false">Basketball</button>
+            <button class="tab-btn" data-category="Running" role="tab" aria-selected="false">Running</button>
+            <button class="tab-btn" data-category="Lifestyle" role="tab" aria-selected="false">Lifestyle</button>
+            <button class="tab-btn" data-category="Trail" role="tab" aria-selected="false">Trail</button>
+            <button class="tab-btn" data-category="Skate" role="tab" aria-selected="false">Skate</button>
+          </div>
+
+          <div class="toolbar-right">
+            <div class="search-field">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="M20 20L16.2 16.2" stroke-linecap="round"/>
+              </svg>
+              <input
+                type="search"
+                id="search-input"
+                placeholder="Search brand, model, color..."
+                aria-label="Search sneakers"
+              />
+            </div>
+            <select id="sort-select" class="select-control" aria-label="Sort sneakers">
+              <option value="featured">Featured</option>
+              <option value="newest">Newest Listed</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="discount">Biggest Savings</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Secondary Filter Chips -->
+        <div class="sub-filters reveal" style="--delay: 110ms">
+          <div class="condition-chips" id="condition-chips">
+            <button class="filter-chip active" data-condition="All" type="button">Any Condition</button>
+            <button class="filter-chip" data-condition="Brand New" type="button">Brand New (DS)</button>
+            <button class="filter-chip" data-condition="Like New" type="button">Like New</button>
+            <button class="filter-chip" data-condition="Gently Used" type="button">Gently Used</button>
+          </div>
+          <label class="toggle-label">
+            <input type="checkbox" id="only-user-listed" />
+            <span class="toggle-switch"></span>
+            <span>Show my listings only</span>
+          </label>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-icon">👟</div>
+          <h3>No matching pairs found</h3>
+          <p>Try adjusting your filters or search terms — or be the first to list one.</p>
+          <div class="empty-actions">
+            <button class="btn btn-outline" id="reset-filters-btn" type="button">Reset Filters</button>
+            <button class="btn btn-primary" id="empty-sell-btn" type="button">Sell This Model</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-section" id="how-it-works">
+      <div class="container">
+        <div class="how-header reveal">
+          <div>
+            <p class="section-kicker">Simple &amp; Transparent</p>
+            <h2 class="section-title">How STRIDE Works</h2>
+          </div>
+          <div class="mode-switch" role="tablist" aria-label="Buying or Selling steps">
+            <div class="mode-pill" id="mode-pill" aria-hidden="true"></div>
+            <button class="mode-btn active" data-mode="buy" type="button" role="tab" aria-selected="true">Buying</button>
+            <button class="mode-btn" data-mode="sell" type="button" role="tab" aria-selected="false">Selling</button>
+          </div>
+        </div>
+
+        <div class="steps-grid" id="steps-grid"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Sell Banner & Payout Calculator -->
+    <section class="sell-banner" id="sell-banner">
+      <div class="container sell-banner-grid">
+        <div class="sell-banner-copy reveal">
+          <p class="section-kicker kicker-light">Turn Heat Into Cash</p>
+          <h2 class="banner-title">Sell your sneakers in 60 seconds.</h2>
+          <p class="banner-text">
+            No lowball DMs. Upload a photo, set your asking price, and publish straight to the live STRIDE feed. Sellers keep 95% with instant payout once verified.
+          </p>
+          <div class="banner-perks">
+            <span>✓ Only 5% flat fee</span>
+            <span>✓ Free pickup label</span>
+            <span>✓ Instant live listing</span>
+          </div>
+          <button class="btn btn-accent btn-lg magnetic" id="banner-sell-btn" type="button">
+            List With This Price
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+              <path d="M4 10h12M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="calculator-card reveal" style="--delay: 120ms">
+          <div class="calc-top">
+            <span class="calc-label">LIVE PAYOUT ESTIMATOR</span>
+            <span class="calc-badge">95% Keep Rate</span>
+          </div>
+          <div class="calc-price-row">
+            <span class="calc-price-caption">Your Asking Price</span>
+            <strong class="calc-price mono" id="calc-ask-display">₹10,000</strong>
+          </div>
+          <input
+            type="range"
+            id="calc-slider"
+            class="calc-slider"
+            min="2000"
+            max="45000"
+            step="500"
+            value="10000"
+            aria-label="Asking price slider"
+          />
+          <div class="calc-range-marks mono">
+            <span id="calc-min-label">₹2,000</span>
+            <span id="calc-max-label">₹45,000</span>
+          </div>
+          <div class="calc-breakdown">
+            <div class="calc-line">
+              <span>Platform Fee (5%)</span>
+              <span class="mono neg" id="calc-fee-display">-₹500</span>
+            </div>
+            <div class="calc-line">
+              <span>Express Shipping</span>
+              <span class="mono pos">FREE</span>
+            </div>
+            <div class="calc-line total">
+              <span>You Take Home</span>
+              <strong class="mono" id="calc-payout-display">₹9,500</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- My Listings Dashboard -->
+    <section class="my-listings-section" id="my-listings">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="section-kicker">Seller Studio</p>
+            <h2 class="section-title">My Listed Pairs</h2>
+          </div>
+          <button class="btn btn-primary btn-sm" id="studio-new-listing-btn" type="button">+ New Listing</button>
+        </div>
+
+        <div id="my-listings-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand brand-footer">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none">
+              <path d="M4 19.5L9.5 6.5H15L11.5 14.5H24L21 21.5H4V19.5Z" fill="currentColor"/>
+              <circle cx="21.5" cy="9.5" r="3" fill="var(--accent)"/>
+            </svg>
+          </span>
+          <span class="brand-wordmark">STRIDE</span>
+        </a>
+        <p class="footer-desc">
+          A modern peer-to-peer sneaker marketplace crafted with clean HTML, CSS, and vanilla JavaScript. Buy verified pairs or sell your rotation in seconds.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Marketplace</h4>
+        <a href="#shop">Shop All Pairs</a>
+        <a href="#how-it-works">Authentication</a>
+        <a href="#sell-banner">Payout Estimator</a>
+        <a href="#my-listings">Seller Studio</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Buyer Perks</h4>
+        <p class="footer-hint">Apply promo code <code class="mono">RAHUL10</code> in your bag for 10% off your first order.</p>
+        <p class="footer-hint">Free insured express delivery on orders above ₹6,999.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Drop Alerts</h4>
+        <form id="newsletter-form" class="newsletter-form">
+          <input type="email" id="newsletter-email" placeholder="you@example.com" required aria-label="Email address" />
+          <button class="btn btn-primary btn-sm" type="submit">Join</button>
+        </form>
+        <p class="footer-hint small" id="newsletter-note">Weekly restocks &amp; price drops. No spam.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 STRIDE Exchange &bull; Crafted for Rahul</span>
+      <span>Demo data saved locally in your browser</span>
+    </div>
+  </footer>
+
+  <!-- Modal Backdrop -->
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <!-- Quick View / Product Detail Modal -->
+  <div class="modal" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="pm-title" hidden>
+    <button class="modal-close" data-close="product-modal" type="button" aria-label="Close product details">✕</button>
+    <div class="pm-grid" id="pm-content"></div>
+  </div>
+
+  <!-- Sell Your Shoes Modal -->
+  <div class="modal modal-wide" id="sell-modal" role="dialog" aria-modal="true" aria-labelledby="sell-modal-title" hidden>
+    <button class="modal-close" data-close="sell-modal" type="button" aria-label="Close sell form">✕</button>
+    <div class="sell-modal-layout">
+      <div class="sell-preview-col">
+        <div class="eyebrow small-eyebrow">LIVE LISTING PREVIEW</div>
+        <div class="preview-card" id="sell-live-preview"></div>
+        <div class="preset-picker">
+          <p class="preset-label">Or pick a studio sneaker photo:</p>
+          <div class="preset-thumbs" id="preset-thumbs"></div>
+        </div>
+      </div>
+
+      <form class="sell-form" id="sell-form" novalidate>
+        <div class="sell-form-head">
+          <h2 id="sell-modal-title">List a Pair for Sale</h2>
+          <p>Your sneaker goes live in the store immediately and saves to your browser.</p>
+        </div>
+
+        <div class="form-row">
+          <label class="field">
+            <span>Brand *</span>
+            <input type="text" id="sell-brand" placeholder="e.g. Nike, New Balance, VORTEX" required />
+          </label>
+          <label class="field">
+            <span>Model Name *</span>
+            <input type="text" id="sell-name" placeholder="e.g. Cloud Stride Low" required />
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label class="field">
+            <span>Category *</span>
+            <select id="sell-category" required>
+              <option value="Lifestyle">Lifestyle</option>
+              <option value="Running">Running</option>
+              <option value="Basketball">Basketball</option>
+              <option value="Trail">Trail</option>
+              <option value="Skate">Skate</option>
+              <option value="Boots">Boots</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Condition *</span>
+            <select id="sell-condition" required>
+              <option value="Brand New">Brand New (DS)</option>
+              <option value="Like New">Like New</option>
+              <option value="Gently Used">Gently Used</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-row three-col">
+          <label class="field">
+            <span>Asking Price (INR) *</span>
+            <input type="number" id="sell-price" min="500" max="200000" step="100" value="8500" required />
+          </label>
+          <label class="field">
+            <span>Retail Price (INR)</span>
+            <input type="number" id="sell-retail" min="500" max="250000" step="100" placeholder="Optional" />
+          </label>
+          <label class="field">
+            <span>Size (UK) *</span>
+            <select id="sell-size" required>
+              <option value="6">UK 6</option>
+              <option value="7">UK 7</option>
+              <option value="8">UK 8</option>
+              <option value="9" selected>UK 9</option>
+              <option value="10">UK 10</option>
+              <option value="11">UK 11</option>
+              <option value="12">UK 12</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label class="field">
+            <span>Colorway</span>
+            <input type="text" id="sell-colorway" placeholder="e.g. Chalk White / Emerald" />
+          </label>
+          <label class="field">
+            <span>City</span>
+            <input type="text" id="sell-city" value="Mumbai" placeholder="e.g. Bengaluru, Delhi" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Upload Photo (Optional)</span>
+          <div class="dropzone" id="photo-dropzone">
+            <input type="file" id="sell-photo-input" accept="image/*" hidden />
+            <span id="dropzone-text">Click to upload or drag a sneaker image here</span>
+          </div>
+        </label>
+
+        <label class="field">
+          <span>Short Description</span>
+          <textarea id="sell-description" rows="2" placeholder="Original box, extra laces, worn twice indoors..."></textarea>
+        </label>
+
+        <div class="sell-payout-strip">
+          <div>
+            <span class="mini-label">5% Seller Fee</span>
+            <strong class="mono neg" id="sell-fee-out">-₹425</strong>
+          </div>
+          <div class="strip-divider"></div>
+          <div>
+            <span class="mini-label">Estimated Net Payout</span>
+            <strong class="mono pos" id="sell-payout-out">₹8,075</strong>
+          </div>
+        </div>
+
+        <div class="sell-form-actions">
+          <button class="btn btn-outline" data-close="sell-modal" type="button">Cancel</button>
+          <button class="btn btn-primary btn-lg" type="submit">Publish Listing Now</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Search Command Modal -->
+  <div class="modal modal-search" id="search-modal" role="dialog" aria-modal="true" aria-label="Search sneakers" hidden>
+    <div class="search-modal-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="M20 20L16.2 16.2" stroke-linecap="round"/>
+      </svg>
+      <input type="text" id="modal-search-input" placeholder="Search sneakers, brands, colorways, categories..." autocomplete="off" />
+      <kbd class="kbd">ESC</kbd>
+    </div>
+    <div class="search-results" id="modal-search-results"></div>
+  </div>
+
+  <!-- Shopping Bag Drawer -->
+  <aside class="drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping Bag" hidden>
+    <div class="drawer-head">
+      <div>
+        <h3>Your Bag</h3>
+        <span class="drawer-sub" id="cart-drawer-sub">0 items</span>
+      </div>
+      <button class="icon-btn" data-close="cart-drawer" type="button" aria-label="Close bag">✕</button>
+    </div>
+    <div class="drawer-body" id="cart-body"></div>
+    <div class="drawer-foot" id="cart-foot"></div>
+  </aside>
+
+  <!-- Wishlist Drawer -->
+  <aside class="drawer" id="wishlist-drawer" role="dialog" aria-modal="true" aria-label="Saved Pairs" hidden>
+    <div class="drawer-head">
+      <div>
+        <h3>Saved Pairs</h3>
+        <span class="drawer-sub" id="wishlist-drawer-sub">0 items</span>
+      </div>
+      <button class="icon-btn" data-close="wishlist-drawer" type="button" aria-label="Close wishlist">✕</button>
+    </div>
+    <div class="drawer-body" id="wishlist-body"></div>
+  </aside>
+
+  <!-- Toast Notifications -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
